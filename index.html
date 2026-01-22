@@ -1,13 +1,62 @@
 <!DOCTYPE html>
-<div id="container"></div>
-<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
-<script type="module">
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Hello D3</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    svg { border: 1px solid #ccc; }
+  </style>
+</head>
+<body>
 
-<script>
-  console.log(d3); // test if d3 is loaded
-  // Add an SVG
-  // Add Rectangles
-  // Add Circles
-  // Add Lines
-  // Add Polygons
-</script>
+  <div id="container"></div>
+
+  <!-- Load D3 -->
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+
+  <!-- Your D3 code -->
+  <script>
+    console.log(d3); // should log the d3 object
+
+    const width = 800;
+    const height = 400;
+
+    const svg = d3.select("#container")
+      .append("svg")
+      .attr("width", width)
+      .attr("height", height);
+
+    // Rectangle
+    svg.append("rect")
+      .attr("x", 50)
+      .attr("y", 50)
+      .attr("width", 150)
+      .attr("height", 100)
+      .attr("fill", "steelblue");
+
+    // Circle
+    svg.append("circle")
+      .attr("cx", 350)
+      .attr("cy", 100)
+      .attr("r", 50)
+      .attr("fill", "tomato");
+
+    // Line
+    svg.append("line")
+      .attr("x1", 450)
+      .attr("y1", 50)
+      .attr("x2", 700)
+      .attr("y2", 200)
+      .attr("stroke", "green")
+      .attr("stroke-width", 5);
+
+    // Polygon
+    svg.append("polygon")
+      .attr("points", "200,250 100,350 300,350")
+      .attr("fill", "goldenrod");
+  </script>
+
+</body>
+</html>
+
